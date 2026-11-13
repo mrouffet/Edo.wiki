@@ -153,13 +153,13 @@ EDO_LOG(_str, _lvl = Normal, _channel = Default, _details = "");
 ```
 Examples:
 ```cpp
-SA_LOG("Hello");                                                 // Log with 'Normal' level in 'Default' channel.
-SA_LOG(myInt);                                                   // Automatically convert to string using SA::ToString()
-SA_LOG("Initialization success", Info);                          // 'Info' level in 'Default' channel.
-SA_LOG("Initialization success", Info, MyAPIChannel);            // 'Info' level in 'MyAPIChannel' channel.
-SA_LOG(("Hello with params: %1 %2", myInt, myStr), Info);	 // String with parameter formatting.
-SA_LOG("Hello", Info, MyChannel, "My details");			 // Additional details.
-SA_LOG("Hello", Info, MyChannel, ("My details %1", myInt));      // Use string formatting for details.
+EDO_LOG("Hello");                                                 // Log with 'Normal' level in 'Default' channel.
+EDO_LOG(myInt);                                                   // Automatically convert to string using SA::ToString()
+EDO_LOG("Initialization success", Info);                          // 'Info' level in 'Default' channel.
+EDO_LOG("Initialization success", Info, MyAPIChannel);            // 'Info' level in 'MyAPIChannel' channel.
+EDO_LOG(("Hello with params: %1 %2", myInt, myStr), Info);	 // String with parameter formatting.
+EDO_LOG("Hello", Info, MyChannel, "My details");			 // Additional details.
+EDO_LOG("Hello", Info, MyChannel, ("My details %1", myInt));      // Use string formatting for details.
 ```
 ```
 [19:2:10][0] {Normal - Default}    main.cpp:53 - int main()
@@ -186,9 +186,9 @@ Msg:    Hello
 Dets:   My details 2
 ```
 
-The **_str** and **_details** parameters can use [_StringFormatting_](The _SA_LOG_ macro is used to log **anything** with an optional level, channel and details:
+The **_str** and **_details** parameters can use [_StringFormatting_](The _EDO_LOG_ macro is used to log **anything** with an optional level, channel and details:
 ```cpp
-SA_LOG(_str, _lvl = Normal, _channel = Default, _details = "");
+EDO_LOG(_str, _lvl = Normal, _channel = Default, _details = "");
 ```
 Examples:
 ```cpp
@@ -317,7 +317,7 @@ EDO_ERROR(myInt == 1, MyAPIChannel, ("myInt == %1", myInt), return -1);
 
 // Same as
 
-#if SA_DEBUG
+#if EDO_DEBUG
 
 if(myInt != -1)
 {
@@ -364,15 +364,15 @@ The **_details** parameter can use [_StringFormatting_](https://github.com/mrouf
 
 An optional **post-log command** can be added, usually to easily add a return value, and will be used **only** on **false** predicate:
 ```cpp
-SA_ASSERT(myInt == 1, MyAPIChannel, ("myInt == %1", myInt), return -1);
+EDO_ASSERT(myInt == 1, MyAPIChannel, ("myInt == %1", myInt), return -1);
 
 // Same as
 
-#if SA_DEBUG
+#if EDO_DEBUG
 
 if(myInt != -1)
 {
-    SA_ASSERT("{ " SA_STR(myInt) " == 1 } evaluated to false!", AssertFailure, MyAPIChannel, ("myInt == %1", myInt));
+    EDO_ASSERT("{ " EDO_STR(myInt) " == 1 } evaluated to false!", AssertFailure, MyAPIChannel, ("myInt == %1", myInt));
     return -1;
 }
 
