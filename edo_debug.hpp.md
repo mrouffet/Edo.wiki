@@ -1,1 +1,11 @@
-.
+# Macros
+
+## EDO_LOG
+
+## EDO_WARN
+
+## EDO_ERROR
+
+## EDO_ASSERT
+
+## EDO_THROW
