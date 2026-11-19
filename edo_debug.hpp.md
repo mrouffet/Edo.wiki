@@ -1,7 +1,7 @@
 # Initialization
 
 ### No Init
-By default, **No initialization** is required.\
+By default, **No initialization** is required.
 
 Logging using [_Macros_](https://github.com/mrouffet/Edo/wiki/edo_debug.hpp#macros) will automatically output in the console (simple logging, no colors).
 ```cpp
