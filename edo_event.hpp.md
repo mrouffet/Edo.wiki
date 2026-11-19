@@ -31,7 +31,7 @@ To **raise** the event, simply use the *operator()* or the *Execute* method:
 ev(5);
 ev.Execute(6);
 ```
-For event with return types, you can pass a _std::vector<R>_ to get the output results:
+For event with **return values**, you can pass a _std::vector<R>_ to get the output results:
 ```cpp
 Event<float(int)> rev;
 std::vector<float> results;
